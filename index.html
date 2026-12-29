@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jenny B Gadget Store</title>
+<meta name="claude:search" content="A colorful one-page website for a gadget store. Visitors pick a color to repaint the top section, browse featured gadgets and contact the store by WhatsApp or phone.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f6f2ff;--card:#fff;--ink:#1b0b4a;--hero:#3d1fe0;--pop:#c6ff3d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#110730;--card:#1f1150;--ink:#f3eeff}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#110730;--card:#1f1150;--ink:#f3eeff}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:500 16px/1.5 "Bricolage Grotesque",system-ui,sans-serif}
+h1,h2{font-weight:800;line-height:1;letter-spacing:-.02em}
+h1{font-size:clamp(2.6rem,8vw,5.5rem)}
+h2{font-size:2.2rem;margin-bottom:20px}
+.wrap{max-width:1040px;margin:auto;padding:24px 20px}
+.hero{background:var(--hero);color:#fff;transition:background .4s}
+nav{display:flex;justify-content:space-between;font-weight:800;font-size:1.4rem}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px;align-items:center;padding:40px 0}
+.split p{margin:18px 0;max-width:34ch;font-size:1.15rem}
+button,.btn{font:800 1rem "Bricolage Grotesque",system-ui,sans-serif;border:0;border-radius:99px;padding:12px 22px;cursor:pointer;text-decoration:none;display:inline-block;background:var(--pop);color:#1b0b4a}
+button:focus-visible,a:focus-visible{outline:3px solid #ffb000;outline-offset:3px}
+.phone{width:210px;height:420px;margin:auto;border:9px solid #12062e;border-radius:40px;background:conic-gradient(from 200deg at 30% 70%,#ff2e93,#ffb000,#c6ff3d,#19d3ff,#ff2e93);transform:rotate(8deg);box-shadow:28px 28px 0 rgba(0,0,0,.2)}
+.phone:before{content:"";display:block;width:70px;height:22px;background:#12062e;border-radius:20px;margin:10px auto}
+.swatches{display:flex;gap:12px;margin-top:22px}
+.swatches button{width:40px;height:40px;padding:0;border:3px solid #fff}
+.swatches [aria-pressed=true]{transform:scale(1.25)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.item{background:var(--card);border-radius:24px;overflow:hidden}
+.art{height:160px;background:var(--c);display:grid;place-items:center;font-size:4.5rem}
+.info{padding:16px;display:grid;gap:8px;justify-items:start}
+.alt{background:#fff}
+footer{background:#ff2e93;color:#1b0b4a}
+.art{position:relative;overflow:hidden}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.review{padding:20px}
+.stars{color:#e08600;font-size:1.3rem}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<nav>⚡ Jenny B</nav>
+<div class="split">
+<div>
+<h1>Gadgets in full color.</h1>
+<p>Phones, audio and accessories that look as good as they work.</p>
+<p><a class="btn" href="https://wa.me/2340000000000">Order on WhatsApp</a> <a class="btn alt" href="tel:+2340000000000">Call us</a></p>
+<div class="swatches" aria-label="Pick a color">
+<button style="background:#3d1fe0" data-c="#3d1fe0" aria-label="Ultraviolet" aria-pressed="true"></button>
+<button style="background:#d10f74" data-c="#d10f74" aria-label="Magenta" aria-pressed="false"></button>
+<button style="background:#c2410c" data-c="#c2410c" aria-label="Tangerine" aria-pressed="false"></button>
+<button style="background:#00736b" data-c="#00736b" aria-label="Teal" aria-pressed="false"></button>
+</div>
+</div>
+<div class="phone" role="img" aria-label="Smartphone with a rainbow screen"></div>
+</div>
+</div></header>
+<main class="wrap" id="shop">
+<h2>Featured gadgets</h2>
+<div class="grid" id="grid"></div>
+<h2 style="margin-top:56px">What customers say</h2>
+<p style="margin-bottom:20px">Sample reviews written for a school practical. These are not real customers.</p>
+<div class="grid" id="reviews"></div>
+<p style="margin-top:28px;font-size:.85rem" id="credits">Photo sources (Wikimedia Commons, licences on each page): </p>
+</main>
+<footer><div class="wrap"><h2>Visit or message us</h2><p>Your shop address and opening hours go here.</p><p><a class="btn" href="https://wa.me/2340000000000">Order on WhatsApp</a> <a class="btn alt" href="tel:+2340000000000">Call us</a></p></div></footer>
+<script>
+const items=[["📱","Smartphone",250000,"phones","#19d3ff"],["🎧","Wireless headphones",45000,"audio","#ff2e93"],["⌚","Smartwatch",38000,"extras","#c6ff3d"],["🔊","Bluetooth speaker",30000,"audio","#ffb000"],["🔋","Power bank",18000,"extras","#8b6cff"],["💻","Laptop",520000,"extras","#ff6a3d"]];
+const photos=["Colored pen and smartphone on a table (Unsplash 36nRvt6EP2I).jpg","Music listener.jpg","Samsung Galaxy Watch series.jpg","JBL Flip 3 bluetooth speaker (DSCF2653).jpg","Portable power bank.jpg","Businessman holds smartphone while sitting with a laptop closeup.jpg"];
+const money=n=>"₦"+n.toLocaleString("en-NG");
+const grid=document.getElementById("grid");
+items.forEach(([icon,name,price,cat,color])=>{
+const el=document.createElement("article");
+el.className="item";
+el.innerHTML=`<div class="art" style="--c:${color}" aria-hidden="true">${icon}<img alt="${name}" loading="lazy" onerror="this.remove()" src="https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(photos[items.findIndex(i=>i[1]===name)])}?width=600"></div><div class="info"><strong>${name}</strong><span>${money(price)}</span><a class="btn" href="https://wa.me/2340000000000?text=${encodeURIComponent("Hi Jenny B, I am interested in the "+name)}">Order on WhatsApp</a></div>`;
+grid.append(el);
+});
+[[5,"Adaeze O.","My phone came sealed and works perfectly. The staff helped me set it up."],
+[5,"Tunde A.","The speaker is loud and clear. Good value for the price."],
+[4,"Halima S.","Nice power bank. It charges my phone about three times."],
+[5,"Emeka N.","Quick replies on WhatsApp and honest advice before I paid."],
+[2,"Bisi K.","My delivery arrived two days late and nobody told me."],
+[3,"Femi D.","The headphones sound good, but the box was dented."]].forEach(([n,who,text])=>{
+document.getElementById("reviews").insertAdjacentHTML("beforeend",`<article class="item review"><div class="stars" aria-label="${n} out of 5 stars">${"★".repeat(n)}${"☆".repeat(5-n)}</div><p>${text}</p><strong>${who}</strong></article>`)});
+photos.forEach((f,i)=>document.getElementById("credits").insertAdjacentHTML("beforeend",`<a style="color:inherit;margin-right:12px" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f)}">${items[i][1]}</a>`));
+function press(sel,fn){const all=document.querySelectorAll(sel);all.forEach(b=>b.onclick=()=>{all.forEach(x=>x.setAttribute("aria-pressed",x===b));fn(b)})}
+press(".swatches button",b=>document.documentElement.style.setProperty("--hero",b.dataset.c));
+</script>
+</body>
+</html>
